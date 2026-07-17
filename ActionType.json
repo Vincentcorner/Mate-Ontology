@@ -1,0 +1,133 @@
+{
+  "meta_type": "ActionType",
+
+  "name": "ApprovePurchaseRequest",
+
+  "display_name": "审批采购申请",
+
+  "domain": [
+    "Procurement"
+  ],
+
+
+  "description": {
+
+    "business_definition":
+    "Approve a submitted purchase request according to enterprise approval authority.",
+
+    "business_purpose":
+    "Allow authorized approvers to approve procurement demand.",
+
+    "examples": [
+      "Manager approves department purchase request",
+      "CEO approves high-value procurement request"
+    ]
+  },
+
+
+  "action_category":
+  "BusinessDecision",
+
+
+  "operates_on": [
+
+    {
+      "object_type":
+      "PurchaseRequest",
+
+      "role":
+      "primary_subject"
+    }
+
+  ],
+
+
+  "actors": [
+
+    {
+      "actor_type":
+      "Role",
+
+      "name":
+      "Approver"
+    }
+
+  ],
+
+
+  "inputs": [
+
+    {
+      "name":
+      "PurchaseRequest",
+
+      "object_type":
+      "PurchaseRequest",
+
+      "required":
+      true
+    }
+
+  ],
+
+
+  "preconditions": [
+
+    {
+      "object":
+      "PurchaseRequest",
+
+      "attribute":
+      "state",
+
+      "operator":
+      "equals",
+
+      "value":
+      "Submitted"
+    }
+
+  ],
+
+
+  "effects": [
+
+    {
+      "object":
+      "PurchaseRequest",
+
+      "change":
+
+      {
+        "attribute":
+        "state",
+
+        "from":
+        "Submitted",
+
+        "to":
+        "Approved"
+      }
+    }
+
+  ],
+
+
+  "governance_constraints": [
+
+    {
+      "policy_type":
+      "ApprovalAuthorityPolicy"
+    },
+
+    {
+      "rule_type":
+      "HighValueApprovalRule"
+    }
+
+  ],
+
+
+  "composable": true
+
+}

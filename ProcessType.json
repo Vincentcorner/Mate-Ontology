@@ -1,0 +1,163 @@
+{
+  "meta_type": "ProcessType",
+
+  "name": "PurchaseApprovalProcess",
+
+  "display_name": "采购审批流程",
+
+
+  "domains": [
+    "Procurement",
+    "Finance"
+  ],
+
+
+  "description": {
+
+    "business_definition":
+    "A business process that evaluates and approves enterprise purchase requests.",
+
+    "business_purpose":
+    "Ensure procurement requests are reviewed according to enterprise governance requirements.",
+
+    "examples": [
+      "Department purchase approval",
+      "High-value procurement approval"
+    ]
+  },
+
+
+  "process_category":
+  "BusinessApprovalProcess",
+
+
+  "trigger": [
+
+    {
+      "event_type":
+      "PurchaseRequestSubmitted",
+
+      "object_type":
+      "PurchaseRequest"
+    }
+
+  ],
+
+
+  "participants": [
+
+    {
+      "role":
+      "Requester",
+
+      "object_type":
+      "Employee"
+    },
+
+    {
+      "role":
+      "Approver",
+
+      "object_type":
+      "Employee"
+    }
+
+  ],
+
+
+  "involved_objects": [
+
+    {
+      "object_type":
+      "PurchaseRequest",
+
+      "role":
+      "primary"
+    },
+
+    {
+      "object_type":
+      "Employee",
+
+      "role":
+      "participant"
+    },
+
+    {
+      "object_type":
+      "Supplier",
+
+      "role":
+      "external_party"
+    }
+
+  ],
+
+
+  "stages": [
+
+    {
+      "name":
+      "RequestSubmission",
+
+      "business_purpose":
+      "Create and submit procurement demand.",
+
+
+      "actions":[
+
+        {
+          "action_type":
+          "CreatePurchaseRequest"
+        },
+
+        {
+          "action_type":
+          "SubmitPurchaseRequest"
+        }
+
+      ]
+    },
+
+
+    {
+      "name":
+      "ApprovalEvaluation",
+
+      "business_purpose":
+      "Review procurement request and make approval decision.",
+
+
+      "actions":[
+
+        {
+          "action_type":
+          "ApprovePurchaseRequest"
+        },
+
+        {
+          "action_type":
+          "RejectPurchaseRequest"
+        }
+
+      ]
+    }
+
+  ],
+
+
+  "governance_constraints":[
+
+    {
+      "rule_type":
+      "HighValueApprovalRule"
+    },
+
+    {
+      "policy_type":
+      "ApprovalAuthorityPolicy"
+    }
+
+  ]
+
+}

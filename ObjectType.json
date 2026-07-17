@@ -1,0 +1,174 @@
+{
+  "meta_type": "ObjectType",
+
+  "name": "PurchaseRequest",
+
+  "display_name": "采购申请",
+
+  "domains": [
+    "Procurement",
+    "Finance"
+  ],
+
+  "description": {
+    "business_definition": "A business object representing an enterprise request to acquire goods or services.",
+    "business_purpose": "Initiates the enterprise procurement process and approval lifecycle.",
+    "examples": [
+      "Office equipment purchase request",
+      "Software license purchase request"
+    ]
+  },
+
+  "attributes": [
+    {
+      "name": "request_number",
+      "semantic_type": "BusinessIdentifier",
+      "required": true,
+      "business_meaning": "Unique identifier of the purchase request."
+    },
+    {
+      "name": "amount",
+      "semantic_type": "Money",
+      "required": true,
+      "business_meaning": "Estimated procurement value."
+    },
+    {
+      "name": "currency",
+      "semantic_type": "Currency",
+      "required": true,
+      "business_meaning": "Currency of the procurement amount."
+    },
+    {
+      "name": "description",
+      "semantic_type": "BusinessDescription",
+      "required": false,
+      "business_meaning": "Business justification and description of requested purchase."
+    }
+  ],
+
+  "relations": [
+    {
+      "name": "requested_by",
+
+      "target_object": "Employee",
+
+      "cardinality": "many_to_one",
+
+      "semantic_role": "initiator",
+
+      "business_meaning": "The employee who creates the purchase request."
+    },
+    {
+      "name": "approved_by",
+
+      "target_object": "Employee",
+
+      "cardinality": "many_to_one",
+
+      "semantic_role": "approver",
+
+      "business_meaning": "The employee who approves the purchase request."
+    },
+    {
+      "name": "fulfilled_by",
+
+      "target_object": "Supplier",
+
+      "cardinality": "many_to_one",
+
+      "semantic_role": "provider",
+
+      "business_meaning": "Supplier responsible for providing requested goods or services."
+    }
+  ],
+
+  "states": [
+    {
+      "name": "Draft",
+      "semantic_role": "initial"
+    },
+    {
+      "name": "Submitted",
+      "semantic_role": "approval_pending"
+    },
+    {
+      "name": "Approved",
+      "semantic_role": "approved"
+    },
+    {
+      "name": "Rejected",
+      "semantic_role": "terminated"
+    }
+  ],
+
+  "actions": [
+    {
+      "action_type": "CreatePurchaseRequest",
+
+      "available_when": [
+        {
+          "state": null
+        }
+      ],
+
+      "state_transition": {
+        "from": null,
+        "to": "Draft"
+      }
+    },
+
+    {
+      "action_type": "SubmitPurchaseRequest",
+
+      "available_when": [
+        {
+          "state": "Draft"
+        }
+      ],
+
+      "state_transition": {
+        "from": "Draft",
+        "to": "Submitted"
+      }
+    },
+
+    {
+      "action_type": "ApprovePurchaseRequest",
+
+      "available_when": [
+        {
+          "state": "Submitted"
+        }
+      ],
+
+      "state_transition": {
+        "from": "Submitted",
+        "to": "Approved"
+      }
+    },
+
+    {
+      "action_type": "RejectPurchaseRequest",
+
+      "available_when": [
+        {
+          "state": "Submitted"
+        }
+      ],
+
+      "state_transition": {
+        "from": "Submitted",
+        "to": "Rejected"
+      }
+    }
+  ],
+
+  "governance_bindings": [
+    {
+      "rule_type": "HighValueApprovalRule"
+    },
+    {
+      "policy_type": "ApprovalAuthorityPolicy"
+    }
+  ]
+}
