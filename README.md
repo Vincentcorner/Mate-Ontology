@@ -1,7 +1,7 @@
 # Mate-Ontology (交易本体论)
 
 ## 项目简介
-本项目为**企业语义 AI 层（Enterprise Semantic AI Layer）**的核心本体（Ontology）定义库。
+本项目为**企业语义 AI 层（Enterprise Semantic AI Layer）**的核心本体（Ontology）定义库，专注于**本体元定义研究**。
 它旨在通过元模型（Meta Model）和语义定义，让 AI Agent 能够像人类一样深刻理解企业业务运作逻辑，从而实现真正的语义推理和自动规划，而不局限于传统的数据库 CRUD 操作。
 
 ## 核心架构设计
